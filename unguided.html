@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Ramadhan Kareem</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="stars" aria-hidden="true">
+            <span>✦</span>
+            <span>✦</span>
+            <span>✧</span>
+            <span>✦</span>
+            <span>✧</span>
+            <span>✦</span>
+        </div>
+
+        <main class="hero">
+            <section class="card" id="heroCard">
+            <div class="badge-row">
+                <span class="badge">☪ Ramadhan Kareem</span>
+                <span class="badge">✨ Penuh Berkah</span>
+            </div>
+
+            <h1 class="title">Selamat Menunaikan Ibadah Puasa Ramadhan</h1>
+
+            <div class="typing-wrap" aria-live="polite">
+                <span class="typing-text" id="typedText"></span>
+                <span class="cursor" aria-hidden="true"></span>
+            </div>
+
+            <p class="subtitle">
+                Semoga Ramadhan tahun ini membawa ketenangan, kesehatan, rezeki yang baik,
+                dan hati yang selalu dipenuhi syukur.
+            </p>
+
+            <div class="action-row">
+                <button class="btn btn-primary" id="thrButton" type="button">Buka Kejutan THR</button>
+                <button class="btn btn-secondary" id="toggleSender" type="button" aria-expanded="false" aria-controls="senderPanel">Tampilkan Dari</button>
+            </div>
+
+            <div class="sender-panel" id="senderPanel">
+                <p class="sender-label">Dari:</p>
+                <p class="sender-name">Natasya Intan Sukma Jiwanti</p>
+                <p class="sender-id">2311102279</p>
+            </div>
+
+            <p class="footer-note">Klik tombol THR siapa tau Anda beruntung ✨</p>
+            </section>
+        </main>
+
+        <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+            <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+            <button class="modal-close" id="closeModal" type="button" aria-label="Tutup modal">×</button>
+            <div class="modal-icon">💸</div>
+            <p class="modal-kicker">Kejutan Ramadhan</p>
+            <h2 class="modal-title" id="modalTitle">Selamat anda mendapatkan Prank THR</h2>
+            <p class="modal-text" id="modalText">
+                MasyaAllah, semoga kejutan kecil ini menambah senyum dan membuat Ramadhanmu semakin indah.
+            </p>
+            <div class="reward-box">
+                <span class="reward-label">Hadiah spesial</span>
+                <span class="reward-value">Prank THR penuh berkah untukmu ✨</span>
+            </div>
+            <button class="btn btn-primary" id="acceptThr" type="button">Alhamdulillah</button>
+            <div class="confetti" id="confetti"></div>
+            </div>
+        </div>
+
+        <script>
+            const bodyStyle = document.body.style;
+            const bgPrimary = '/bg.jpg';
+            const bgFallback = 'bg.jpg';
+            const testBg = new Image();
+
+            testBg.onload = () => {
+            bodyStyle.setProperty('--bg-url', `url('${bgPrimary}')`);
+            };
+
+            testBg.onerror = () => {
+            bodyStyle.setProperty('--bg-url', `url('${bgFallback}')`);
+            };
+
+            testBg.src = bgPrimary;
+
+            const typedText = document.getElementById('typedText');
+            const typingValue = 'Tahun 1447 Hijriah';
+            let typingIndex = 0;
+
+            function typeWriter() {
+            if (typingIndex <= typingValue.length) {
+                typedText.textContent = typingValue.slice(0, typingIndex);
+                typingIndex += 1;
+                setTimeout(typeWriter, 95);
+            }
+            }
+
+            window.addEventListener('load', typeWriter);
+
+            const senderButton = document.getElementById('toggleSender');
+            const senderPanel = document.getElementById('senderPanel');
+
+            senderButton.addEventListener('click', () => {
+            const isOpen = senderPanel.classList.toggle('show');
+            senderButton.textContent = isOpen ? 'Sembunyikan Dari' : 'Tampilkan Dari';
+            senderButton.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            const modalOverlay = document.getElementById('modalOverlay');
+            const thrButton = document.getElementById('thrButton');
+            const closeModal = document.getElementById('closeModal');
+            const acceptThr = document.getElementById('acceptThr');
+            const confetti = document.getElementById('confetti');
+
+            const confettiColors = ['#d6b68d', '#e3cfb0', '#69725f', '#859078', '#4f5565', '#f7f2ea'];
+
+            function makeConfetti() {
+            confetti.innerHTML = '';
+            for (let i = 0; i < 32; i += 1) {
+                const piece = document.createElement('span');
+                piece.className = 'confetti-piece';
+                piece.style.left = `${Math.random() * 100}%`;
+                piece.style.setProperty('--x', `${(Math.random() - 0.5) * 180}px`);
+                piece.style.setProperty('--rotate', `${Math.random() * 1080 - 540}deg`);
+                piece.style.setProperty('--delay', `${Math.random() * 0.25}s`);
+                piece.style.setProperty('--duration', `${2.1 + Math.random() * 1.8}s`);
+                piece.style.setProperty('--piece-color', confettiColors[Math.floor(Math.random() * confettiColors.length)]);
+                piece.style.width = `${8 + Math.random() * 8}px`;
+                piece.style.height = `${12 + Math.random() * 14}px`;
+                confetti.appendChild(piece);
+            }
+            }
+
+            function openModal() {
+            modalOverlay.classList.add('show');
+            modalOverlay.setAttribute('aria-hidden', 'false');
+            makeConfetti();
+            }
+
+            function hideModal() {
+            modalOverlay.classList.remove('show');
+            modalOverlay.setAttribute('aria-hidden', 'true');
+            }
+
+            thrButton.addEventListener('click', openModal);
+            closeModal.addEventListener('click', hideModal);
+            acceptThr.addEventListener('click', hideModal);
+
+            modalOverlay.addEventListener('click', (event) => {
+            if (event.target === modalOverlay) {
+                hideModal();
+            }
+            });
+
+            document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && modalOverlay.classList.contains('show')) {
+                hideModal();
+            }
+            });
+
+            const heroCard = document.getElementById('heroCard');
+
+            heroCard.addEventListener('mousemove', (event) => {
+            if (window.innerWidth < 768) return;
+            const rect = heroCard.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            heroCard.style.transform = `perspective(1200px) rotateY(${x * 6}deg) rotateX(${y * -6}deg) translateY(-2px)`;
+            });
+
+            heroCard.addEventListener('mouseleave', () => {
+            heroCard.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+            });
+        </script>
+    </body>
+</html>
